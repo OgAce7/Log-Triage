@@ -1,0 +1,20 @@
+2026-12-27 14:32:08,441 INFO  Starting nightly invoice export for tenant acme
+2026-12-27 14:32:08,503 INFO  Loaded 42 pending invoices
+2026-12-27 14:32:08,504 DEBUG Using tenant tax ruleset west-v3
+Traceback (most recent call last):
+  File "/srv/app/src/worker.py", line 88, in run_job
+    result = export_invoices(batch, settings)
+  File "/srv/app/src/billing/exporter.py", line 147, in export_invoices
+    rows = [format_invoice(item, tax_rules) for item in batch]
+  File "/srv/app/src/billing/exporter.py", line 147, in <listcomp>
+    rows = [format_invoice(item, tax_rules) for item in batch]
+  File "/srv/app/src/billing/formatting.py", line 63, in format_invoice
+    tax = calculate_tax(invoice.total, invoice.region, tax_rules)
+  File "/srv/app/src/billing/tax.py", line 91, in calculate_tax
+    rate = rules[region.lower()]
+  File "/srv/app/.venv/lib/python3.12/site-packages/app_config/rules.py", line 204, in __getitem__
+    raise KeyError(key)
+KeyError: 'north-west'
+RuntimeError: invoice export failed for 42 invoices
+2026-12-27 14:32:08,512 WARN  export job marked for retry
+Hint: this tenant recently enabled the new regional tax mapping; export should tolerate unknown regions.
